@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>联机大富翁</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <div class="room-label">房间 7266</div>
+    <div class="player-row" id="playerRow"></div>
+  </div>
+
+  <div class="game-main">
+    <div class="board" id="board"></div>
+
+    <aside class="right-panel">
+      <button id="rollBtnPc" class="btn-dice">🎲 掷骰子</button>
+      <div class="log-area" id="logAreaPc"></div>
+      <button id="endBtnPc" class="btn-end">结束回合</button>
+    </aside>
+
+    <div class="center-ui" id="centerUi">
+      <button id="rollBtn" class="btn-dice">🎲 掷骰子</button>
+      <div class="log-area" id="logArea"></div>
+      <button id="endBtn" class="btn-end">结束回合</button>
+    </div>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
