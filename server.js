@@ -85,6 +85,7 @@ function newRoom(code) {
     dice: [1, 1],
     started: false,
     pendingBuy: false, // 当前落地是否处于“可购买待确认”状态
+    rolledThisTurn: false, // 本回合是否已经掷过骰子（防无限掷骰）
     log: ['欢迎来到联机大富翁'],
     winner: null,
   };
@@ -103,6 +104,7 @@ function broadcast(room) {
     current: room.current,
     dice: room.dice,
     pendingBuy: room.pendingBuy,
+    rolledThisTurn: room.rolledThisTurn,
     winner: room.winner,
     log: room.log.slice(-30),
     board: room.board,
@@ -142,6 +144,7 @@ function nextTurn(room) {
   }
   room.current = idx;
   room.pendingBuy = false;
+  room.rolledThisTurn = false;
 }
 
 function rentFor(tile) {
@@ -299,8 +302,10 @@ wss.on('connection', (ws) => {
         if (!myRoom.started || myRoom.winner) return;
         if (myRoom.players[myRoom.current].id !== meId) return;
         if (myRoom.pendingBuy) return;
+        if (myRoom.rolledThisTurn) return; // 本回合已掷过，拒绝重复掷骰
         const d1 = 1 + Math.floor(Math.random() * 6);
         const d2 = 1 + Math.floor(Math.random() * 6);
+        myRoom.rolledThisTurn = true;
         myRoom.dice = [d1, d2];
         const step = d1 + d2;
         const oldPos = player.pos;

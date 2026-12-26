@@ -208,6 +208,10 @@ function renderControls() {
     buyBtn.classList.remove('hidden');
     skipBtn.classList.remove('hidden');
     $('statusMsg').textContent = `是否购买「${state.board[me.pos].name}」？`;
+  } else if (state.rolledThisTurn) {
+    // 本回合已掷骰，只保留结束回合，禁止再次掷骰
+    endBtn.classList.remove('hidden');
+    $('statusMsg').textContent = '已掷骰，处理完地块后可结束回合。';
   } else {
     rollBtn.classList.remove('hidden');
     endBtn.classList.remove('hidden');
